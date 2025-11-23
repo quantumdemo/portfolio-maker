@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+  <article class="media content-section">
+    <div class="media-body">
+      <div class="article-metadata">
+        <h2 class="article-title">{{ project.title }}</h2>
+        {% if project.user_id == current_user.id %}
+          <div>
+            <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{{ url_for('update_project', project_id=project.id) }}">Update</a>
+            <form action="{{ url_for('delete_project', project_id=project.id) }}" method="POST" class="d-inline">
+              <input class="btn btn-danger btn-sm" type="submit" value="Delete">
+            </form>
+          </div>
+        {% endif %}
+      </div>
+      {% if project.image %}
+        <img class="img-fluid" src="{{ url_for('static', filename='project_pics/' + project.image) }}">
+      {% endif %}
+      <p class="article-content">{{ project.description }}</p>
+    </div>
+  </article>
+{% endblock content %}

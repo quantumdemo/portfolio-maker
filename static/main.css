@@ -1,0 +1,16 @@
+body {
+  background: #f4f4f4;
+  color: #333;
+  font-family: Arial, sans-serif;
+}
+
+.content-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.navbar {
+  margin-bottom: 20px;
+}

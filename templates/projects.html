@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+    <a href="{{ url_for('new_project') }}" class="btn btn-primary mb-3">Add New Project</a>
+    {% for project in projects %}
+        <article class="media content-section">
+          <div class="media-body">
+            <div class="article-metadata">
+              <a class="mr-2" href="{{ url_for('project', project_id=project.id) }}">{{ project.title }}</a>
+            </div>
+            <p class="article-content">{{ project.description }}</p>
+          </div>
+        </article>
+    {% endfor %}
+{% endblock content %}

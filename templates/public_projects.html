@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>{{ user.username }}'s Projects</h2>
+    {% for project in projects %}
+        <article class="media content-section">
+          <div class="media-body">
+            <div class="article-metadata">
+              <a class="mr-2" href="{{ url_for('project', project_id=project.id) }}">{{ project.title }}</a>
+            </div>
+            <p class="article-content">{{ project.description }}</p>
+          </div>
+        </article>
+    {% endfor %}
+{% endblock content %}

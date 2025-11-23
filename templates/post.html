@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+  <article class="media content-section">
+    <div class="media-body">
+      <div class="article-metadata">
+        <h2 class="article-title">{{ post.title }}</h2>
+        <small class="text-muted">by {{ post.user.username }}</small>
+        {% if post.user_id == current_user.id %}
+          <div>
+            <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{{ url_for('update_post', post_id=post.id) }}">Update</a>
+            <form action="{{ url_for('delete_post', post_id=post.id) }}" method="POST" class="d-inline">
+              <input class="btn btn-danger btn-sm" type="submit" value="Delete">
+            </form>
+          </div>
+        {% endif %}
+      </div>
+      <p class="article-content">{{ post.content }}</p>
+    </div>
+  </article>
+{% endblock content %}

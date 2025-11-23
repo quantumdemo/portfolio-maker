@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="content-section">
+        <h2>{{ user.username }}'s Profile</h2>
+        <h3>Name</h3>
+        <p>{{ profile.name }}</p>
+        <h3>Bio</h3>
+        <p>{{ profile.bio }}</p>
+        <h3>Skills</h3>
+        <p>{{ profile.skills }}</p>
+        <h3>Experience</h3>
+        <p>{{ profile.experience }}</p>
+    </div>
+{% endblock content %}
